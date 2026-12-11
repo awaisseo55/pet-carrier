@@ -6,9 +6,9 @@ import { Button } from "@/components/ui/button";
 import { LIFESTYLE_IMAGES } from "@/lib/images";
 
 export const metadata: Metadata = {
-  title: "Our Story",
+  title: "About Pet Carrier - UK Specialist Pet Carrier Retailer",
   description:
-    "Pet Carrier is a UK limited company based in Preston, curating comfortable, well-made pet carriers for dogs, cats, small pets and birds.",
+    "Pet Carrier is a UK limited company based in Preston, curating comfortable, well-made pet carriers for dogs, cats, small pets and birds.",  alternates: { canonical: "/about" },
 };
 
 const process = [

@@ -11,6 +11,14 @@ import { BlogPreview } from "@/components/home/blog-preview";
 import { HomepageFaq, HOMEPAGE_FAQS } from "@/components/home/homepage-faq";
 import { HomepageIntro } from "@/components/home/homepage-intro";
 import { faqJsonLd } from "@/lib/seo";
+import type { Metadata } from "next";
+
+// Title and description come from the root layout; this only pins the
+// canonical, which every other page sets for itself and the homepage was
+// missing entirely.
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 // Belt-and-braces alongside the on-demand revalidatePath() calls in
 // lib/revalidate.ts (which fire immediately after an admin save): a ceiling

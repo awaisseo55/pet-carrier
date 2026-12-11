@@ -52,7 +52,16 @@ export function ProductGallery({ images, title }: { images: string[]; title: str
               {/* 72px squares: the strip asks for the 400x400 variant rather
                   than pulling eight 1200x1200 photos. The main image above
                   deliberately keeps the full size. */}
-              <ThumbImage src={img} alt="" fill sizes="72px" className="object-contain p-1.5" />
+              {/* Each thumbnail is a distinct product photo, so it carries its
+                  own alt text for Google Images. The button's aria-label takes
+                  precedence for screen readers, so this doesn't double up. */}
+              <ThumbImage
+                src={img}
+                alt={`${title}, photo ${index + 1} of ${images.length}`}
+                fill
+                sizes="72px"
+                className="object-contain p-1.5"
+              />
             </button>
           ))}
         </div>

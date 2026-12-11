@@ -39,7 +39,13 @@ function ColourSwatch({
       )}
     >
       {variant.colourImage ? (
-        <ThumbImage src={variant.colourImage} alt="" fill sizes="40px" className="object-cover" />
+        <ThumbImage
+          src={variant.colourImage}
+          alt={`${variant.colour} colour option`}
+          fill
+          sizes="40px"
+          className="object-cover"
+        />
       ) : variant.colourHex ? (
         <span className="block size-full" style={{ backgroundColor: variant.colourHex }} />
       ) : (

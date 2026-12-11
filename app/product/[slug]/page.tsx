@@ -12,12 +12,13 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { getActiveProducts, getProductBySlug, getRelatedProducts, toPublicProduct } from "@/lib/products";
+import { getActiveProducts, getProductBySlug, getRelatedProducts, toListingProduct, toPublicProduct } from "@/lib/products";
 import { breadcrumbJsonLd, faqJsonLd, productJsonLd } from "@/lib/seo";
 import { getBreadcrumbTrail, getCategoryByPath } from "@/lib/categories";
 import { formatPrice } from "@/lib/utils";
 import { distinctSizes } from "@/lib/variants";
 import { getApprovedReviewsByProduct, toPublicReview } from "@/lib/reviews";
+import { getSettings } from "@/lib/settings";
 import type { ProductRatingStats } from "@/lib/types";
 
 // Belt-and-braces alongside the on-demand revalidatePath() calls in
@@ -93,16 +94,24 @@ export default async function ProductPage({
   const firstPageReviews = publicReviews.slice(0, REVIEWS_PAGE_SIZE);
   const reviewsHasMore = publicReviews.length > REVIEWS_PAGE_SIZE;
 
-  const jsonLd = productJsonLd(product, {
-    averageRating: ratingStats.averageRating,
-    reviewCount: ratingStats.reviewCount,
-    reviews: approvedReviews.map((r) => ({
-      rating: r.rating,
-      authorName: r.authorName,
-      createdAt: r.createdAt,
-      body: r.body,
-    })),
-  });
+  const settings = await getSettings();
+  const jsonLd = productJsonLd(
+    product,
+    {
+      averageRating: ratingStats.averageRating,
+      reviewCount: ratingStats.reviewCount,
+      reviews: approvedReviews.map((r) => ({
+        rating: r.rating,
+        authorName: r.authorName,
+        createdAt: r.createdAt,
+        body: r.body,
+      })),
+    },
+    {
+      shippingCost: settings.standard_shipping_cost,
+      freeShippingThreshold: settings.free_shipping_threshold,
+    }
+  );
   const breadcrumbs = breadcrumbJsonLd([
     { name: "Home", url: "/" },
     ...categoryTrail.map((c) => ({ name: c.name, url: `/${c.path}` })),
@@ -277,7 +286,7 @@ export default async function ProductPage({
           <h2 className="font-heading text-2xl font-semibold text-foreground">You Might Also Like</h2>
           <div className="mt-6 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
             {related.map((item) => (
-              <ProductCard key={item.id} product={toPublicProduct(item)} />
+              <ProductCard key={item.id} product={toListingProduct(item)} />
             ))}
           </div>
         </div>

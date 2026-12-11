@@ -10,10 +10,10 @@ import { RatingSummary } from "@/components/product/rating-summary";
 import { cn, formatPrice } from "@/lib/utils";
 import { PRODUCT_PLACEHOLDER } from "@/lib/constants";
 import { ThumbImage } from "@/components/product/thumb-image";
-import type { PublicProduct } from "@/lib/types";
+import type { ListingProduct } from "@/lib/types";
 import { toast } from "sonner";
 
-export function ProductCard({ product, className }: { product: PublicProduct; className?: string }) {
+export function ProductCard({ product, className }: { product: ListingProduct; className?: string }) {
   const { addItem } = useCart();
   const image = product.images[0] || PRODUCT_PLACEHOLDER;
   const hoverImage = product.images[1];

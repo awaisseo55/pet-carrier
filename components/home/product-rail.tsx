@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { ProductCard } from "@/components/shop/product-card";
-import type { PublicProduct } from "@/lib/types";
+import type { ListingProduct } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { Reveal, StaggerGroup, StaggerItem } from "@/components/motion/reveal";
 
@@ -20,7 +20,7 @@ export function ProductRail({
 }: {
   title: string;
   description?: string;
-  products: PublicProduct[];
+  products: ListingProduct[];
   viewAllHref: string;
   viewAllLabel?: string;
   className?: string;

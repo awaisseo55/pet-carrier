@@ -4,8 +4,8 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { faqJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Returns Policy",
-  description: "Our 14-day returns policy for Pet Carrier orders.",
+  title: "Returns Policy - 14-Day Returns & Refunds",
+  description: "Our 14-day returns policy for Pet Carrier orders.",  alternates: { canonical: "/returns" },
 };
 
 const faqs = [

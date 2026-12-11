@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { LegalPage } from "@/components/legal/legal-page";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description: "How Pet Carrier collects, uses and protects your personal data.",
+  title: "Privacy Policy - How We Handle Your Data",
+  description: "How Pet Carrier collects, uses and protects your personal data.",  alternates: { canonical: "/privacy" },
 };
 
 export default function PrivacyPage() {

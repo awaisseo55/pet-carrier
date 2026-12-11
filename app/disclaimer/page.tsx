@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { LegalPage } from "@/components/legal/legal-page";
 
 export const metadata: Metadata = {
-  title: "Disclaimer",
-  description: "Important information about product descriptions, sizing and general advice on this site.",
+  title: "Disclaimer - Product Information & Sizing Advice",
+  description: "Important information about product descriptions, sizing and general advice on this site.",  alternates: { canonical: "/disclaimer" },
 };
 
 export default function DisclaimerPage() {

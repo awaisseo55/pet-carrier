@@ -1,4 +1,4 @@
-import { getActiveProducts, toPublicProduct } from "@/lib/products";
+import { getActiveProducts, toListingProduct } from "@/lib/products";
 import { ProductRail } from "@/components/home/product-rail";
 
 /**
@@ -23,7 +23,7 @@ export async function Offers() {
       // receipt, not a headline. Exact savings still show on each card.
       title={`Save up to £${Math.floor(biggestSaving)}`}
       description="Reduced carriers from our current range, while stock lasts."
-      products={reduced.map(toPublicProduct)}
+      products={reduced.map(toListingProduct)}
       viewAllHref="/carriers"
       viewAllLabel="Browse the full range"
       className="bg-background"

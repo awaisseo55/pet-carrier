@@ -5,8 +5,8 @@ import { getAllBlogPosts } from "@/lib/blog";
 import { estimateReadingTime } from "@/lib/reading-time";
 
 export const metadata: Metadata = {
-  title: "Blog",
-  description: "Pet care guides, travel tips and buying advice from the Pet Carrier team.",
+  title: "Pet Travel Guides - Carrier Advice & Buying Tips",
+  description: "Pet care guides, travel tips and buying advice from the Pet Carrier team.",  alternates: { canonical: "/blog" },
 };
 
 // Belt-and-braces alongside the on-demand revalidatePath() calls in

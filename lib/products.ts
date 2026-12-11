@@ -1,8 +1,15 @@
 import "server-only";
-import type { Product, ProductRatingStats, ProductSource, PublicProduct } from "./types";
+import type {
+  ListingProduct,
+  Product,
+  ProductRatingStats,
+  ProductSource,
+  PublicProduct,
+} from "./types";
 import { getHomepageSettings } from "./homepage";
 import { readJsonFile, writeJsonFile } from "./data-store";
 import { extractAsin } from "./amazon";
+import { getProductFacets } from "./product-facets";
 
 export async function getAllProducts(): Promise<Product[]> {
   return readJsonFile<Product[]>("products.json");
@@ -13,12 +20,49 @@ export function getProductSource(product: Product): ProductSource {
   return product.source ?? "amazon";
 }
 
-/** Strips the internal `amazon_url` fulfilment link (product-level and per-variant) before a product crosses into a public "use client" component. */
+/**
+ * Strips every internal field before a product crosses into a public
+ * "use client" component: the `amazon_url` fulfilment link (product-level and
+ * per-variant), our `markup_percentage` margin, and the `amazon_asin` source
+ * listing id. The last two used to reach the browser inside the RSC payload.
+ */
 export function toPublicProduct(product: Product): PublicProduct {
-  const { amazon_url: _amazon_url, variants, ...rest } = product;
+  const {
+    amazon_url: _amazon_url,
+    markup_percentage: _markup_percentage,
+    amazon_asin: _amazon_asin,
+    variants,
+    ...rest
+  } = product;
   return {
     ...rest,
     variants: variants?.map(({ amazonUrl: _amazonUrl, ...variant }) => variant),
+  };
+}
+
+/**
+ * The card-sized projection for listing pages. Resolves the filter facets
+ * server-side and drops description/specifications/features/FAQs, which no
+ * card or filter reads. See ListingProduct in lib/types.ts for why.
+ */
+export function toListingProduct(product: Product): ListingProduct {
+  const facets = getProductFacets(product);
+  return {
+    id: product.id,
+    slug: product.slug,
+    title: product.title,
+    brand: product.brand,
+    price: product.price,
+    compare_at_price: product.compare_at_price,
+    // A card only ever renders images[0] and the images[1] hover photo, so
+    // the rest of the gallery (often six more URLs per product) would just
+    // bloat the listing page's payload.
+    images: product.images.slice(0, 2),
+    stock_status: product.stock_status,
+    created_at: product.created_at,
+    averageRating: product.averageRating,
+    reviewCount: product.reviewCount,
+    ...facets,
   };
 }
 

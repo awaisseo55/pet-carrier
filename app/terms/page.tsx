@@ -3,8 +3,8 @@ import { LegalPage } from "@/components/legal/legal-page";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Terms of Service",
-  description: "The terms and conditions for using pet-carrier.co.uk and placing an order with us.",
+  title: "Terms of Service - Pet Carrier Shop Terms",
+  description: "The terms and conditions for using pet-carrier.co.uk and placing an order with us.",  alternates: { canonical: "/terms" },
 };
 
 export default function TermsPage() {

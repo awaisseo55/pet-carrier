@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Search } from "lucide-react";
 import { CategoryFilters } from "@/components/category/CategoryFilters";
-import { searchProducts, toPublicProduct } from "@/lib/products";
+import { searchProducts, toListingProduct } from "@/lib/products";
 
 export const metadata: Metadata = {
   title: "Search",
@@ -19,7 +19,7 @@ export default async function SearchPage({
   const { q } = await searchParams;
   const query = (q ?? "").trim();
   const results = query ? await searchProducts(query) : [];
-  const publicResults = results.map(toPublicProduct);
+  const publicResults = results.map(toListingProduct);
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">

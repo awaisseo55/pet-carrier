@@ -3,8 +3,8 @@ import { LegalPage } from "@/components/legal/legal-page";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Shipping Information",
-  description: "UK shipping costs, dispatch times and delivery information for Pet Carrier orders.",
+  title: "Shipping & Delivery - UK Dispatch Times & Costs",
+  description: "UK shipping costs, dispatch times and delivery information for Pet Carrier orders.",  alternates: { canonical: "/shipping" },
 };
 
 export default function ShippingPage() {

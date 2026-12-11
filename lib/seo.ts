@@ -180,14 +180,65 @@ export function productJsonLd(
     averageRating: number;
     reviewCount: number;
     reviews: { rating: number; authorName: string; createdAt: string; body: string }[];
-  }
+  },
+  // Live shipping values, passed in from the product page so this stays in
+  // step with data/settings.json rather than hardcoding a second copy.
+  commerce?: { shippingCost: number; freeShippingThreshold: number }
 ) {
+  // Google's merchant listing docs treat shippingDetails and
+  // hasMerchantReturnPolicy as the fields that earn the delivery and returns
+  // annotations on a free Shopping listing. Without them the offer still
+  // validates but loses those annotations, and Merchant Center warns.
+  // Figures mirror /shipping (1 to 3 working days to dispatch, 2 to 5 in
+  // transit) and /returns (14 days, buyer pays change-of-mind postage).
+  const shippingDetails = commerce && {
+    "@type": "OfferShippingDetails",
+    shippingRate: {
+      "@type": "MonetaryAmount",
+      value: (product.price >= commerce.freeShippingThreshold ? 0 : commerce.shippingCost).toFixed(2),
+      currency: "GBP",
+    },
+    shippingDestination: {
+      "@type": "DefinedRegion",
+      addressCountry: "GB",
+    },
+    deliveryTime: {
+      "@type": "ShippingDeliveryTime",
+      handlingTime: { "@type": "QuantitativeValue", minValue: 1, maxValue: 3, unitCode: "DAY" },
+      transitTime: { "@type": "QuantitativeValue", minValue: 2, maxValue: 5, unitCode: "DAY" },
+    },
+  };
+
+  const hasMerchantReturnPolicy = {
+    "@type": "MerchantReturnPolicy",
+    applicableCountry: "GB",
+    returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+    merchantReturnDays: 14,
+    returnMethod: "https://schema.org/ReturnByMail",
+    // Change-of-mind returns are at the buyer's cost, see /returns.
+    returnFees: "https://schema.org/ReturnShippingFees",
+  };
+
+  // Google treats an offer whose priceValidUntil has passed as stale, so this
+  // is always a year out from render rather than a fixed date that rots.
+  const priceValidUntil = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000)
+    .toISOString()
+    .slice(0, 10);
+
+  const sharedOffer = {
+    url: `${siteUrl}/product/${product.slug}`,
+    priceCurrency: "GBP",
+    itemCondition: "https://schema.org/NewCondition",
+    priceValidUntil,
+    ...(shippingDetails && { shippingDetails }),
+    hasMerchantReturnPolicy,
+  };
+
   const offers =
     product.variants && product.variants.length > 0
       ? {
           "@type": "AggregateOffer",
-          url: `${siteUrl}/product/${product.slug}`,
-          priceCurrency: "GBP",
+          ...sharedOffer,
           lowPrice: Math.min(...product.variants.map((v) => v.price)).toFixed(2),
           highPrice: Math.max(...product.variants.map((v) => v.price)).toFixed(2),
           offerCount: product.variants.length,
@@ -197,8 +248,7 @@ export function productJsonLd(
         }
       : {
           "@type": "Offer",
-          url: `${siteUrl}/product/${product.slug}`,
-          priceCurrency: "GBP",
+          ...sharedOffer,
           price: product.price.toFixed(2),
           availability:
             product.stock_status === "out_of_stock"

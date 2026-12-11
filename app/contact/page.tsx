@@ -4,8 +4,8 @@ import { ChevronRight, Clock, Mail, MapPin, Package, RotateCcw, Truck } from "lu
 import { ContactForm } from "@/components/contact/contact-form";
 
 export const metadata: Metadata = {
-  title: "Contact Us",
-  description: "Get in touch with the Pet Carrier team, we usually reply within one working day.",
+  title: "Contact Pet Carrier - UK Support & Order Help",
+  description: "Get in touch with the Pet Carrier team, we usually reply within one working day.",  alternates: { canonical: "/contact" },
 };
 
 const quickLinks = [

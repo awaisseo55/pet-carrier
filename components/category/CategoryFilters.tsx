@@ -17,7 +17,6 @@ import {
   PRICE_RANGE_OPTIONS,
   RATING_OPTIONS,
   COLOUR_SWATCHES,
-  getProductFacets,
   type FilterOption,
 } from "@/lib/product-facets";
 import {
@@ -36,22 +35,22 @@ import {
   type SectionKey,
   type SingleFilterKey,
 } from "@/lib/product-filters";
-import type { PublicProduct } from "@/lib/types";
+import type { ListingProduct } from "@/lib/types";
 
 // Below this many products in the category, filtering isn't worth the UI
 // weight (per spec: <12 products shows sort only, no sidebar/drawer).
 const FILTER_THRESHOLD = 12;
 
 interface CategoryFiltersProps {
-  products: PublicProduct[];
+  products: ListingProduct[];
 }
 
 function countOptions(
-  products: PublicProduct[],
+  products: ListingProduct[],
   filters: ActiveFilters,
   exclude: SectionKey,
   options: FilterOption[],
-  getValues: (p: PublicProduct) => string[]
+  getValues: (p: ListingProduct) => string[]
 ): Record<string, number> {
   const counts: Record<string, number> = {};
   options.forEach((o) => (counts[o.value] = 0));
@@ -130,7 +129,7 @@ export function CategoryFilters({ products }: CategoryFiltersProps) {
 
   const colourOptions: FilterOption[] = useMemo(() => {
     const present = new Set<string>();
-    products.forEach((p) => getProductFacets(p).colours.forEach((c) => present.add(c)));
+    products.forEach((p) => p.colours.forEach((c) => present.add(c)));
     return [...present]
       .filter((v) => COLOUR_SWATCHES[v])
       .map((v) => ({ value: v, label: COLOUR_SWATCHES[v].label }))
@@ -139,10 +138,10 @@ export function CategoryFilters({ products }: CategoryFiltersProps) {
 
   const sectionCounts = useCallback(
     (filters: ActiveFilters) => ({
-      pet: countOptions(products, filters, "pet", PET_TYPE_OPTIONS, (p) => getProductFacets(p).petTypes),
-      size: countOptions(products, filters, "size", PET_SIZE_OPTIONS, (p) => getProductFacets(p).petSizes),
-      style: countOptions(products, filters, "style", STYLE_OPTIONS, (p) => getProductFacets(p).styles),
-      colour: countOptions(products, filters, "colour", colourOptions, (p) => getProductFacets(p).colours),
+      pet: countOptions(products, filters, "pet", PET_TYPE_OPTIONS, (p) => p.petTypes),
+      size: countOptions(products, filters, "size", PET_SIZE_OPTIONS, (p) => p.petSizes),
+      style: countOptions(products, filters, "style", STYLE_OPTIONS, (p) => p.styles),
+      colour: countOptions(products, filters, "colour", colourOptions, (p) => p.colours),
       price: countOptions(products, filters, "price", PRICE_RANGE_OPTIONS, (p) => {
         const bucket = priceBucketFor(p.price);
         return bucket ? [bucket] : [];
@@ -390,7 +389,7 @@ function ProductResults({
   total,
   onClearAll,
 }: {
-  products: PublicProduct[];
+  products: ListingProduct[];
   total: number;
   onClearAll?: () => void;
 }) {

@@ -1,4 +1,4 @@
-import { getFeaturedProducts, toPublicProduct } from "@/lib/products";
+import { getFeaturedProducts, toListingProduct } from "@/lib/products";
 import { ProductRail } from "@/components/home/product-rail";
 
 /**
@@ -13,7 +13,7 @@ export async function BestSellers() {
     <ProductRail
       title="Carriers worth a closer look"
       description="Handpicked from our range and checked against the animal they are built for."
-      products={products.map(toPublicProduct)}
+      products={products.map(toListingProduct)}
       viewAllHref="/carriers"
       viewAllLabel="View all carriers"
       className="bg-background"

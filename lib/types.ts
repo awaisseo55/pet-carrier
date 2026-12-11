@@ -81,14 +81,49 @@ export interface Product {
 
 /**
  * The shape of a product as it may ever reach a public "use client" component
- * (product cards, add-to-basket). Anything server-rendered as plain text is
+ * (the add-to-basket section). Anything server-rendered as plain text is
  * already safe, but props passed across a client-component boundary get
- * serialised into the page's RSC payload, so `amazon_url` (our internal
- * fulfilment link, see CLAUDE.md) must never be part of that object, and the
- * same applies to each variant's own amazonUrl.
+ * serialised into the page's RSC payload, so every internal-only field must be
+ * stripped first: `amazon_url` (and each variant's own amazonUrl) is our
+ * fulfilment link, `markup_percentage` is our profit margin, and
+ * `amazon_asin` identifies the source listing. See CLAUDE.md, "Never name the
+ * sourcing channel in customer-facing copy". The latter two were previously
+ * serialised into every listing page, i.e. readable in view-source.
  */
-export type PublicProduct = Omit<Product, "amazon_url" | "variants"> & {
+export type PublicProduct = Omit<
+  Product,
+  "amazon_url" | "variants" | "markup_percentage" | "amazon_asin"
+> & {
   variants?: PublicProductVariant[];
+};
+
+/**
+ * The narrow projection a product *card* needs. Listing pages (category,
+ * search, homepage rails, related products) render many products at once, and
+ * shipping the full PublicProduct put each one's description, specifications,
+ * features and FAQs into the client payload: ~750 KB of the 1 MB /carriers
+ * document. Filter facets are resolved server-side here so getProductFacets()
+ * short-circuits on the client and never needs the heavy source fields.
+ */
+export type ListingProduct = Pick<
+  Product,
+  | "id"
+  | "slug"
+  | "title"
+  | "brand"
+  | "price"
+  | "compare_at_price"
+  | "images"
+  | "stock_status"
+  // Needed by the "newest" sort in lib/product-filters.ts.
+  | "created_at"
+> & {
+  averageRating?: number;
+  reviewCount?: number;
+  petTypes: string[];
+  petSizes: string[];
+  styles: string[];
+  colours: string[];
 };
 
 export type OrderStatus =

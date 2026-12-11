@@ -4,8 +4,8 @@
  * facet values) so CategoryFilters.tsx can stay focused on state and
  * rendering. No server-only dependency: this runs entirely client-side.
  */
-import { getProductFacets, PRICE_RANGE_OPTIONS, RATING_OPTIONS } from "./product-facets";
-import type { PublicProduct } from "./types";
+import { PRICE_RANGE_OPTIONS, RATING_OPTIONS } from "./product-facets";
+import type { ListingProduct } from "./types";
 
 export interface ActiveFilters {
   pet: string[];
@@ -113,8 +113,9 @@ export function toggleBoolean(filters: ActiveFilters, key: "sale" | "stock"): Ac
  * section's own criteria, used to compute "how many results if I also
  * picked this option" counts per filter section.
  */
-export function productMatchesFilters(product: PublicProduct, filters: ActiveFilters, exclude?: SectionKey): boolean {
-  const facets = getProductFacets(product);
+export function productMatchesFilters(product: ListingProduct, filters: ActiveFilters, exclude?: SectionKey): boolean {
+  // Facets are already resolved server-side by toListingProduct().
+  const facets = product;
 
   if (exclude !== "pet" && filters.pet.length && !filters.pet.some((v) => facets.petTypes.includes(v))) return false;
   if (exclude !== "size" && filters.size.length && !filters.size.some((v) => facets.petSizes.includes(v))) return false;
@@ -142,7 +143,7 @@ export function productMatchesFilters(product: PublicProduct, filters: ActiveFil
   return true;
 }
 
-export function sortProducts(products: PublicProduct[], sort: string): PublicProduct[] {
+export function sortProducts(products: ListingProduct[], sort: string): ListingProduct[] {
   const arr = [...products];
   switch (sort) {
     case "price-asc":

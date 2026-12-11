@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ProductCard } from "@/components/shop/product-card";
-import { getProductsByCategory, toPublicProduct } from "@/lib/products";
+import { getProductsByCategory, toListingProduct } from "@/lib/products";
 import { getCategoryByPath } from "@/lib/categories";
 
 /**
@@ -35,7 +35,7 @@ export async function CategoryProductShowcase({ categoryPath, limit = 3 }: { cat
       </div>
       <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
         {shown.map((product) => (
-          <ProductCard key={product.id} product={toPublicProduct(product)} />
+          <ProductCard key={product.id} product={toListingProduct(product)} />
         ))}
       </div>
     </div>

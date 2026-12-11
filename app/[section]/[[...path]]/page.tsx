@@ -18,7 +18,7 @@ import {
   getProductById,
   getProductsByCategoryIncludingDescendants,
   getProductSource,
-  toPublicProduct,
+  toListingProduct,
 } from "@/lib/products";
 import { breadcrumbJsonLd, collectionPageJsonLd, faqJsonLd } from "@/lib/seo";
 import { renderRichText } from "@/lib/markdown-lite";
@@ -201,7 +201,7 @@ export default async function CategoryPage({
         <h2 className="sr-only">Shop {resolved.name}</h2>
         {orderedProducts.length > 0 ? (
           <div className="mt-6">
-            <CategoryFilters products={orderedProducts.map(toPublicProduct)} />
+            <CategoryFilters products={orderedProducts.map(toListingProduct)} />
           </div>
         ) : (
           <div className="mt-6 flex flex-col items-center gap-3 rounded-[2rem] bg-forest-100 py-16 text-center">
