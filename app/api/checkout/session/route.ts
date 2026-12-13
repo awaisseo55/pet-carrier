@@ -20,6 +20,9 @@ interface CheckoutRequestBody {
   };
   deliveryOption: DeliveryOption;
   couponCode?: string;
+  /** GA4 ids captured in the browser, forwarded so the webhook's purchase event joins the same session. Opaque strings, never used in any pricing decision. */
+  gaClientId?: string | null;
+  gaSessionId?: string | null;
 }
 
 const DELIVERY_LABELS: Record<DeliveryOption, string> = {
@@ -123,6 +126,8 @@ export async function POST(request: Request) {
         subtotal: calculated.subtotal.toFixed(2),
         shipping_cost: calculated.shippingCost.toFixed(2),
         vat: calculated.vat.toFixed(2),
+        ga_client_id: body.gaClientId || "",
+        ga_session_id: body.gaSessionId || "",
       },
     });
 

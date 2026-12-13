@@ -203,6 +203,16 @@ export interface Order {
   dispatch_email_sent_at?: string;
   cancellation_email_sent_at?: string;
   delivered_email_sent_at?: string;
+  /**
+   * GA4 client and session ids, captured in the browser at checkout and
+   * carried through so the server-side `purchase` event (lib/analytics-server.ts)
+   * attributes the sale to the session the customer actually arrived in.
+   * Absent on orders placed before this existed, or when GA was blocked.
+   */
+  ga_client_id?: string;
+  ga_session_id?: string;
+  /** Sent-once marker for the GA4 purchase event, same contract as the email markers above: a webhook retry must not double-count revenue. */
+  analytics_purchase_sent_at?: string;
   created_at: string;
   updated_at: string;
 }

@@ -10,6 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { PRODUCT_PLACEHOLDER } from "@/lib/constants";
 import { formatPrice } from "@/lib/utils";
 import { variantPriceRange } from "@/lib/variants";
+import { trackViewItem } from "@/lib/analytics";
 import type { PublicProduct, PublicProductVariant } from "@/lib/types";
 
 const stockLabel = {
@@ -49,6 +50,18 @@ export function ProductPurchaseSection({
       : ("out_of_stock" as const)
     : product.stock_status;
   const stock = stockLabel[stockStatus];
+
+  // One view_item per product page view. Keyed on the product id rather than
+  // the selected variant, so changing colour or size doesn't re-fire it.
+  React.useEffect(() => {
+    trackViewItem({
+      item_id: product.id,
+      item_name: product.title,
+      item_brand: product.brand,
+      price: product.price,
+      quantity: 1,
+    });
+  }, [product.id, product.title, product.brand, product.price]);
 
   const galleryImages = React.useMemo(() => {
     const base = product.images.length > 0 ? product.images : [PRODUCT_PLACEHOLDER];

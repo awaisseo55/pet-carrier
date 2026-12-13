@@ -5,6 +5,7 @@ import { validateCustomer, validateAddress } from "@/lib/checkout-validation";
 import { createOrder, updateOrder } from "@/lib/orders";
 import { incrementCouponUsage } from "@/lib/coupons";
 import { sendOrderConfirmationEmail, sendOwnerNewOrderEmail } from "@/lib/email";
+import { sendPurchaseEvent } from "@/lib/analytics-server";
 import type { DeliveryOption } from "@/lib/types";
 
 interface CodRequestBody {
@@ -21,6 +22,9 @@ interface CodRequestBody {
   };
   deliveryOption: DeliveryOption;
   couponCode?: string;
+  /** GA4 ids captured in the browser, see the same fields on the Stripe session route. */
+  gaClientId?: string | null;
+  gaSessionId?: string | null;
 }
 
 export async function POST(request: Request) {
@@ -66,6 +70,8 @@ export async function POST(request: Request) {
       shipping_cost: calculated.shippingCost,
       vat: calculated.vat,
       total: calculated.total,
+      ga_client_id: body.gaClientId || undefined,
+      ga_session_id: body.gaSessionId || undefined,
       status: "pending_payment",
       payment_status: "pending",
       created_at: now,
@@ -76,13 +82,15 @@ export async function POST(request: Request) {
       await incrementCouponUsage(calculated.appliedCouponCode);
     }
 
-    const [confirmationSent, ownerNotified] = await Promise.all([
+    const [confirmationSent, ownerNotified, purchaseTracked] = await Promise.all([
       sendOrderConfirmationEmail(order),
       sendOwnerNewOrderEmail(order),
+      sendPurchaseEvent(order),
     ]);
     const markers: Record<string, string> = {};
     if (confirmationSent) markers.confirmation_email_sent_at = new Date().toISOString();
     if (ownerNotified) markers.owner_notification_sent_at = new Date().toISOString();
+    if (purchaseTracked) markers.analytics_purchase_sent_at = new Date().toISOString();
     if (Object.keys(markers).length > 0) {
       await updateOrder(order.id, markers);
     }

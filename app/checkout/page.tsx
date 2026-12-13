@@ -14,6 +14,7 @@ import { PaymentBadges } from "@/components/checkout/payment-badges";
 import { CourierBadges } from "@/components/checkout/courier-badges";
 import { formatPrice } from "@/lib/utils";
 import { DELIVERY_OPTIONS } from "@/lib/constants";
+import { getGaClientId, getGaSessionId, trackBeginCheckout } from "@/lib/analytics";
 import { toast } from "sonner";
 
 function SectionHeading({ title, subtitle }: { title: string; subtitle?: string }) {
@@ -89,6 +90,18 @@ export default function CheckoutPage() {
         quantity: item.quantity,
       }));
 
+      trackBeginCheckout(
+        activeItems.map((item) => ({
+          item_id: item.product_id,
+          item_name: item.title,
+          price: item.price,
+          quantity: item.quantity,
+          ...(item.variant_label && { item_variant: item.variant_label }),
+        })),
+        subtotal - (coupon?.discountAmount ?? 0),
+        coupon?.code
+      );
+
       const res = await fetch("/api/checkout/session", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -98,6 +111,11 @@ export default function CheckoutPage() {
           address: { line1, line2, city, county, postcode, country, instructions },
           deliveryOption,
           couponCode: coupon?.code,
+          // Carried into Stripe session metadata so the webhook's server-side
+          // purchase event lands in this same GA4 session. Never trusted for
+          // anything that affects pricing.
+          gaClientId: getGaClientId(),
+          gaSessionId: getGaSessionId(),
         }),
       });
       const data = await res.json();

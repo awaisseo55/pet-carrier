@@ -2,6 +2,21 @@
 
 import * as React from "react";
 import type { CartItem } from "@/lib/types";
+import { trackAddToCart, trackRemoveFromCart, type AnalyticsItem } from "@/lib/analytics";
+
+/** Maps a cart line onto the shape GA4's ecommerce events expect. */
+function toAnalyticsItem(
+  item: Pick<CartItem, "product_id" | "title" | "price" | "variant_label">,
+  quantity: number
+): AnalyticsItem {
+  return {
+    item_id: item.product_id,
+    item_name: item.title,
+    price: item.price,
+    quantity,
+    ...(item.variant_label && { item_variant: item.variant_label }),
+  };
+}
 
 interface AppliedCoupon {
   code: string;
@@ -91,13 +106,18 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         return [...prev, { ...item, quantity }];
       });
       setIsOpen(true);
+      trackAddToCart(toAnalyticsItem(item, quantity));
     },
     [isSameLine]
   );
 
   const removeItem = React.useCallback(
     (productId: string, variantSku?: string) => {
-      setItems((prev) => prev.filter((i) => !isSameLine(i, productId, variantSku)));
+      setItems((prev) => {
+        const removed = prev.find((i) => isSameLine(i, productId, variantSku));
+        if (removed) trackRemoveFromCart(toAnalyticsItem(removed, removed.quantity));
+        return prev.filter((i) => !isSameLine(i, productId, variantSku));
+      });
     },
     [isSameLine]
   );

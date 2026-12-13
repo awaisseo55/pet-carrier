@@ -3,6 +3,7 @@ import type Stripe from "stripe";
 import { stripe } from "@/lib/stripe";
 import { createOrder, getOrderBySessionId, updateOrder } from "@/lib/orders";
 import { sendOrderConfirmationEmail, sendOwnerNewOrderEmail } from "@/lib/email";
+import { sendPurchaseEvent } from "@/lib/analytics-server";
 import { incrementCouponUsage } from "@/lib/coupons";
 import { getProductById } from "@/lib/products";
 import { variantLabel } from "@/lib/variants";
@@ -118,6 +119,8 @@ export async function POST(request: Request) {
         shipping_cost: meta.shipping_cost ? Number(meta.shipping_cost) : 0,
         vat: meta.vat ? Number(meta.vat) : 0,
         total: (session.amount_total || 0) / 100,
+        ga_client_id: meta.ga_client_id || undefined,
+        ga_session_id: meta.ga_session_id || undefined,
         status: "paid",
         payment_status: "paid",
         created_at: new Date().toISOString(),
@@ -128,13 +131,19 @@ export async function POST(request: Request) {
         await incrementCouponUsage(meta.coupon_code);
       }
 
-      const [confirmationSent, ownerNotified] = await Promise.all([
+      // The GA4 purchase event is sent here rather than from the success
+      // page: a customer who closes the Stripe tab never loads that page, and
+      // one who refreshes it would be counted twice. Same sent-once marker
+      // contract as the emails, so a webhook retry can't double-count revenue.
+      const [confirmationSent, ownerNotified, purchaseTracked] = await Promise.all([
         sendOrderConfirmationEmail(order),
         sendOwnerNewOrderEmail(order),
+        sendPurchaseEvent(order),
       ]);
       const markers: Partial<typeof order> = {};
       if (confirmationSent) markers.confirmation_email_sent_at = new Date().toISOString();
       if (ownerNotified) markers.owner_notification_sent_at = new Date().toISOString();
+      if (purchaseTracked) markers.analytics_purchase_sent_at = new Date().toISOString();
       if (Object.keys(markers).length > 0) {
         await updateOrder(order.id, markers);
       }

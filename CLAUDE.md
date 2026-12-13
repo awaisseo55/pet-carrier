@@ -388,6 +388,23 @@ This is the part most likely to trip up future changes, read carefully.
   read/write the JSON files in `/data`. They must only be imported from Server Components or Route
   Handlers, never from a `"use client"` file. If a client component needs a shared constant, it
   lives in `lib/constants.ts` instead, which has no server-only dependency.
+- **Two product projections, and the distinction matters for both privacy and page weight.**
+  Props crossing a client-component boundary are serialised into the page's RSC payload, i.e.
+  readable in view-source, so a raw `Product` must never be handed to a `"use client"` component.
+  - `toPublicProduct()` strips every internal field (`amazon_url`, each variant's `amazonUrl`,
+    `markup_percentage`, `amazon_asin`) and is for the **product detail page**, which genuinely
+    needs the description, specifications and FAQs. Until 2026-12 it stripped only `amazon_url`,
+    which meant our real margin (`markup_percentage`, up to 537%) and the source listing id
+    shipped in the public HTML of every listing page. If you add an internal-only field to
+    `Product`, add it to the `Omit` here too.
+  - `toListingProduct()` is the narrow card projection for **listing pages** (category, search,
+    homepage rails, related products) and is what `ProductCard`, `ProductRail` and
+    `CategoryFilters` take. It carries only what a card and the filters read, resolves the filter
+    facets server-side (so `getProductFacets()` short-circuits on the client instead of needing
+    `specifications`/`features`/`variants`), and slices `images` to the two a card renders.
+    Passing full products here put every product's description, specs, features and FAQs into the
+    payload: 752 KB of the 1076 KB `/carriers` document. **Don't "simplify" a listing page back to
+    `toPublicProduct`**, that silently reinstates roughly half a megabyte per category page.
 - Admin auth is a single shared password (`ADMIN_PASSWORD` env var) with a signed HTTP-only
   cookie, see `lib/admin-auth.ts`. Customer auth (`lib/customers.ts`, `lib/auth.ts`) is separate
   and per-account.
@@ -450,6 +467,44 @@ This is the part most likely to trip up future changes, read carefully.
   subtotal/discount/shipping/VAT/total, used by both payment methods so the pricing rules can't
   drift between them. `lib/checkout-validation.ts` similarly shares customer/address validation
   between the two routes (COD additionally requires a UK address and a phone number).
+
+## Analytics and conversion tracking
+
+GA4 (`G-ZHZKCGJT4F`, overridable via `NEXT_PUBLIC_GA_MEASUREMENT_ID`) loads from
+`app/layout.tsx`. Until 2026-12 it was **pageview-only**: there were no ecommerce events
+anywhere, so there was no way to tell whether a sales problem was traffic, product pages, cart or
+checkout. The funnel is now instrumented in two halves, and the split is deliberate.
+
+- **Client-side events** live in `lib/analytics.ts` (deliberately *not* `server-only`, it's
+  imported by client components): `view_item` (product page, fired once per product id from
+  `components/product/product-purchase-section.tsx`, not re-fired on variant change),
+  `add_to_cart` / `remove_from_cart` (`components/cart/cart-context.tsx`) and `begin_checkout`
+  (`app/checkout/page.tsx`). Every function no-ops when `gtag` is absent (ad blocker, SSR, bot),
+  so callers never guard.
+- **`purchase` is sent server-side only**, from `lib/analytics-server.ts` via GA4's Measurement
+  Protocol, called in the Stripe webhook and the COD route right where the order is created.
+  **Never move it to the success page**: a customer who closes the Stripe tab never loads that
+  page (lost sale), and one who refreshes it gets counted twice (inflated revenue). Grep the
+  client bundle for `"purchase"` after touching this, it should return nothing.
+- It needs **`GA4_API_SECRET`** (server-only, from GA4 Admin → Data Streams → Measurement
+  Protocol API secrets). If unset the send is skipped with a console warning rather than
+  throwing, same contract as `lib/email.ts`, so a missing key can never break order creation.
+  **Symptom of a missing secret: GA4 shows traffic and sessions but zero revenue.**
+- `Order.ga_client_id` / `ga_session_id` are captured in the browser at checkout
+  (`getGaClientId()` reads the `_ga` cookie) and carried through Stripe session metadata so the
+  server-side purchase is attributed to the session the customer actually arrived in rather than
+  landing under "(not set)" / direct. They're opaque strings and must never influence pricing.
+- `Order.analytics_purchase_sent_at` is the sent-once marker, exactly the same contract as the
+  `*_email_sent_at` fields: a webhook retry must not double-count revenue. If you add another
+  server-side event, give it its own marker.
+- `tests/analytics-purchase-event.test.ts` covers the skip-without-secret path, the payload
+  shape, client-id fallback, and that a rejected or failed send returns `false` rather than
+  throwing. Run `npm run test` after touching any of this.
+- **The cookie banner (`components/layout/cookie-consent.tsx`) does not currently gate any of
+  this.** It stores an "all" / "essential" choice in `localStorage` and nothing reads it, while
+  GA4 and the Ahrefs script load unconditionally from `app/layout.tsx`. That's a known PECR/GDPR
+  gap, flagged to the owner 2026-12, not yet a decision. If you wire consent up, note it will cut
+  the (already thin) analytics data, so confirm before changing it.
 
 ## Transactional email
 

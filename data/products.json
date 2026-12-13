@@ -2621,7 +2621,7 @@
     "brand": "Amazon Basics",
     "amazon_asin": "B0DQ78YBN9",
     "amazon_url": "https://www.amazon.co.uk/Amazon-Basics-Adjustable-Airline-Approved-Ventilation/dp/B0DQ78YBN9",
-    "is_active": true,
+    "is_active": false,
     "is_featured": false,
     "created_at": "2026-08-06T15:34:55.014Z",
     "updated_at": "2026-11-09T15:07:21.945Z",
@@ -3135,13 +3135,13 @@
     "brand": "AGPTEK",
     "amazon_asin": "B07QJFRNQ9",
     "amazon_url": "https://www.amazon.co.uk/dp/B07QJFRNQ9",
-    "is_active": true,
+    "is_active": false,
     "is_featured": false,
     "created_at": "2026-08-08T20:07:01.040Z",
     "updated_at": "2026-11-09T15:07:21.945Z",
     "markup_percentage": 0,
     "meta_title": "Adjustable Pet Sling Carrier for Dogs & Cats",
-    "meta_description": "AGPTEK Pet Sling Carrier from £99.99. Free UK delivery available. Shop now at Pet Carrier.",
+    "meta_description": "Hands-free pet sling for dogs and cats up to 10kg, with a washable Oxford outer, breathable cotton lining and an internal safety tether.",
     "faqs": [
       {
         "question": "How do I know if my pet will fit?",
@@ -3226,7 +3226,7 @@
     "updated_at": "2026-11-09T15:07:21.945Z",
     "markup_percentage": 0,
     "meta_title": "Puppy Sling Carrier for Small Dogs & Cats",
-    "meta_description": "BroLuka Puppy Sling for Small Dogs and Cats from £30.99. Free UK delivery available. Shop now at Pet Carrier.",
+    "meta_description": "Padded puppy sling for small dogs and cats up to 7.5kg, with an adjustable strap and an 88cm by 65cm body for short walks and vet trips.",
     "faqs": [
       {
         "question": "How do I know if my pet will fit?",
@@ -3310,7 +3310,7 @@
     "updated_at": "2026-11-09T15:07:21.945Z",
     "markup_percentage": 0,
     "meta_title": "Puppy Sling Dog Carrier - Adjustable & Breathable",
-    "meta_description": "NiCola Puppy Sling Dog Carriers, Puppy Sling Dog Sling from £33.99. Free UK delivery available. Shop now at Pet Carrier.",
+    "meta_description": "Breathable Oxford and mesh puppy sling for small dogs and cats, with air flow on every side and an adjustable strap for hands-free carrying.",
     "faqs": [
       {
         "question": "How do I know if my pet will fit?",
@@ -3394,7 +3394,7 @@
     "updated_at": "2026-11-09T15:07:21.945Z",
     "markup_percentage": 0,
     "meta_title": "Pet Sling Carrier for Medium Dogs & Cats - 6.5 to 9kg",
-    "meta_description": "Ownpets Pet Sling Carrier, Fits 6.5 to 9kg Medium Dog/Cat from £55.99. Free UK delivery available. Shop now at Pet Carrier.",
+    "meta_description": "Waterproof Oxford pet sling for medium dogs and cats, 6.5kg to 9kg, with a wide padded shoulder strap that adjusts from 61cm to 114cm.",
     "faqs": [
       {
         "question": "How do I know if my pet will fit?",
@@ -3479,7 +3479,7 @@
     "updated_at": "2026-11-09T15:07:21.945Z",
     "markup_percentage": 0,
     "meta_title": "Puppy Carrier Sling - Adjustable & Padded",
-    "meta_description": "Adiwo Puppy Carrier from £31.99. Free UK delivery available. Shop now at Pet Carrier.",
+    "meta_description": "Puppy sling carrier for dogs and cats up to 7.5kg, with a collar-clip safety strap and twin snap closures to stop sudden jumps.",
     "faqs": [
       {
         "question": "How do I know if my pet will fit?",
@@ -3567,7 +3567,7 @@
     "updated_at": "2026-11-09T15:07:21.945Z",
     "markup_percentage": 0,
     "meta_title": "Dog Sling Carrier Bag - Adjustable, Hands-Free",
-    "meta_description": "Adiwo Dog Carrier Bag Dog Sling from £34.99. Free UK delivery available. Shop now at Pet Carrier.",
+    "meta_description": "Dog sling carrier for small and medium pets up to 7.5kg, with a collar-clip safety tether, snap closures and a soft shoulder strap.",
     "faqs": [
       {
         "question": "How do I know if my pet will fit?",
@@ -3651,7 +3651,7 @@
     "updated_at": "2026-11-09T15:07:21.945Z",
     "markup_percentage": 0,
     "meta_title": "Dog Sling Carrier - Adjustable, Hands-Free",
-    "meta_description": "Nasjac Pet Dog Sling Carrier from £56.99. Free UK delivery available. Shop now at Pet Carrier.",
+    "meta_description": "Durable nylon dog sling for small dogs, with breathable mesh panels, a bite-resistant body and a machine-washable finish for daily use.",
     "faqs": [
       {
         "question": "How do I know if my pet will fit?",
@@ -3732,7 +3732,7 @@
     "updated_at": "2026-11-09T15:07:21.945Z",
     "markup_percentage": 0,
     "meta_title": "Dog Sling Carrier - Wide Padded Shoulder Strap",
-    "meta_description": "PAWPUBBY Dog Sling Carrier, Wide Padded Shoulder Strap for Extra Comfort from £44.99. Free UK delivery available. Shop now at Pet Carrier.",
+    "meta_description": "Hands-free dog sling for small dogs and cats up to 6.8kg, with an extra-wide padded shoulder strap that spreads weight across your body.",
     "faqs": [
       {
         "question": "How do I know if my pet will fit?",
@@ -3819,7 +3819,7 @@
     "updated_at": "2026-11-09T15:07:21.945Z",
     "markup_percentage": 0,
     "meta_title": "Dog & Cat Sling Carrier - Adjustable, Small Dogs",
-    "meta_description": "ALLSOPETS Dog Carrier Sling for Small Dogs and Cats from £51.99. Free UK delivery available. Shop now at Pet Carrier.",
+    "meta_description": "Peach skin and mesh dog sling for small dogs and cats, with a removable washable cushion and breathable panels for comfortable carrying.",
     "faqs": [
       {
         "question": "How do I know if my pet will fit?",
@@ -3904,7 +3904,7 @@
     "updated_at": "2026-11-09T15:07:21.945Z",
     "markup_percentage": 0,
     "meta_title": "4-Door Foldable Soft-Sided Travel Crate for Cats",
-    "meta_description": "Amazon Basics 4-Doors Portable Soft-Sided Folding Travel Crate Kennel for cat from £53.99. Free UK delivery available. Shop now at Pet Carrier.",
+    "meta_description": "Four-door soft-sided travel crate for cats, dogs and rabbits. Folds flat for storage and opens from any side for easy loading.",
     "faqs": [
       {
         "question": "Does it fold flat for storage?",
@@ -3988,7 +3988,7 @@
     "updated_at": "2026-11-09T15:07:21.945Z",
     "markup_percentage": 0,
     "meta_title": "Collapsible Dog Crate - Portable Travel Crate, Medium",
-    "meta_description": "Feandrea Collapsible Dog Crate, Portable Pet Travel Crate for Medium Dogs from £48.99. Free UK delivery available. Shop now at Pet Carrier.",
+    "meta_description": "Collapsible travel crate for medium dogs up to 25kg. Assembles in 30 seconds without tools, folds flat for the car and has two handles.",
     "faqs": [
       {
         "question": "Does it fold flat for storage?",
@@ -4072,7 +4072,7 @@
     "updated_at": "2026-11-09T15:07:21.945Z",
     "markup_percentage": 0,
     "meta_title": "Foldable Soft-Sided Travel Crate for Dogs & Cats",
-    "meta_description": "Floofy Friends Soft-Sided Dog Travel Crate, Foldable from £44.99. Free UK delivery available. Shop now at Pet Carrier.",
+    "meta_description": "Foldable soft-sided travel crate sized for Dachshunds and French Bulldogs up to Spaniels, with a light frame that packs flat for the car.",
     "faqs": [
       {
         "question": "Does it fold flat for storage?",
@@ -4152,7 +4152,7 @@
     "updated_at": "2026-11-09T15:07:21.945Z",
     "markup_percentage": 0,
     "meta_title": "Dog Carrier Bag & Travel Pet Bed - Small Dogs",
-    "meta_description": "Tails of Glory Dog Carrier Bag & Travel Dog Bed for Small Dogs from £94.99. Free UK delivery available. Shop now at Pet Carrier.",
+    "meta_description": "Carrier and travel bed in one for small dogs and puppies up to 8kg, with a padded shoulder strap and an internal lead clip.",
     "faqs": [
       {
         "question": "Does it fold flat for storage?",
@@ -4236,7 +4236,7 @@
     "updated_at": "2026-11-09T15:07:21.945Z",
     "markup_percentage": 0,
     "meta_title": "Dog Sling Carrier Bag for Medium Dogs & Cats",
-    "meta_description": "ISFORU Dog Sling Carrier, Pet Sling Bag for Medium Dogs from £44.99. Free UK delivery available. Shop now at Pet Carrier.",
+    "meta_description": "Roomy dog sling for medium dogs and cats up to 10kg, cut larger than standard slings. Check your pet's weight and length before ordering.",
     "faqs": [
       {
         "question": "How do I know if my pet will fit?",
@@ -4317,7 +4317,7 @@
     "updated_at": "2026-11-09T15:07:21.945Z",
     "markup_percentage": 0,
     "meta_title": "Recycled Plastic Pet Carrier - Eco-Friendly, Medium",
-    "meta_description": "Rosewood Eco Line Recycled Plastic Pet Carrier for Travel from £35.99. Free UK delivery available. Shop now at Pet Carrier.",
+    "meta_description": "Hard-sided pet carrier for medium dogs made from 62% recycled plastic, the equivalent of 30 one-litre bottles in the medium size.",
     "faqs": [
       {
         "question": "Does it fold flat for storage?",
@@ -4402,7 +4402,7 @@
     "updated_at": "2026-11-09T15:07:21.945Z",
     "markup_percentage": 0,
     "meta_title": "Large Dog & Cat Carrier - Soft-Sided, Foldable",
-    "meta_description": "Morpilot Large Dog & Cat Carrier from £66.99. Free UK delivery available. Shop now at Pet Carrier.",
+    "meta_description": "Soft-sided carrier for large cats and dogs up to 12kg, with auto-lock zips that open only by hand and twin seatbelt handles for the car.",
     "faqs": [
       {
         "question": "Does it fold flat for storage?",
@@ -4485,7 +4485,7 @@
     "updated_at": "2026-11-09T15:07:21.945Z",
     "markup_percentage": 0,
     "meta_title": "Foldable Soft Fabric Pet Carrier - Large Dogs & Cats",
-    "meta_description": "PETBARN Portable Soft Fabric Pet Carrier Folding Dog Cat Puppy Travel Transport from £53.99. Free UK delivery available. Shop now at Pet Carrier.",
+    "meta_description": "Folding fabric pet carrier for large dogs and cats, with four roll-up mesh curtains so you set the airflow and light on every side.",
     "faqs": [
       {
         "question": "Does it fold flat for storage?",
@@ -4569,7 +4569,7 @@
     "updated_at": "2026-11-09T15:07:21.945Z",
     "markup_percentage": 0,
     "meta_title": "Collapsible Dog Travel Crate - Foldable, Small",
-    "meta_description": "Petsfit Collapsible Dog Crate, Dog Travel Crate from £76.99. Free UK delivery available. Shop now at Pet Carrier.",
+    "meta_description": "Lightweight collapsible travel crate for dogs up to 7kg. Keeps pets settled and contained in the car, and folds flat between journeys.",
     "faqs": [
       {
         "question": "Does it fold flat for storage?",
@@ -4644,7 +4644,7 @@
     "updated_at": "2026-11-09T15:07:21.945Z",
     "markup_percentage": 0,
     "meta_title": "Large Dog Carrier - Soft-Sided, Car Compatible",
-    "meta_description": "RAC Pet Carrier, Large from £42.99. Free UK delivery available. Shop now at Pet Carrier.",
+    "meta_description": "Large soft-sided RAC pet carrier for dogs of all life stages, built for car journeys, vet visits and weekends away.",
     "faqs": [
       {
         "question": "Does it fold flat for storage?",
@@ -4723,7 +4723,7 @@
     "updated_at": "2026-11-09T15:07:21.946Z",
     "markup_percentage": 0,
     "meta_title": "Pet Transport Box with Plastic Door - Small to Medium",
-    "meta_description": "Kerbl Transport Box Expedion with Plastic Door from £34.99. Free UK delivery available. Shop now at Pet Carrier.",
+    "meta_description": "High-grade plastic transport box with a plastic door, sized for small to medium dogs and suited to car travel and vet appointments.",
     "faqs": [
       {
         "question": "Does it fold flat for storage?",
@@ -4810,7 +4810,7 @@
     "updated_at": "2026-11-09T15:07:21.946Z",
     "markup_percentage": 0,
     "meta_title": "Adjustable Pet Carrier Backpack - Dogs & Cats",
-    "meta_description": "Viilich Adjustable Pet Carrier Backpack from £30.99. Free UK delivery available. Shop now at Pet Carrier.",
+    "meta_description": "Adjustable pet carrier backpack for medium dogs and cats in S, M and L. Measure back length and chest girth, and size up if in between.",
     "faqs": [
       {
         "question": "Can my pet sit up and look out?",
@@ -4900,7 +4900,7 @@
     "updated_at": "2026-11-09T15:07:21.946Z",
     "markup_percentage": 0,
     "meta_title": "Foldable Pet Backpack Carrier - Cats & Small Dogs",
-    "meta_description": "ALLSOPETS Cat Backpack Carrier for Small Dogs and Cats from £56.99. Free UK delivery available. Shop now at Pet Carrier.",
+    "meta_description": "Cat backpack carrier for small dogs and cats up to 7kg, with mesh on three sides, a top opening for fresh air and roll-up panels.",
     "faqs": [
       {
         "question": "Can my pet sit up and look out?",
@@ -4994,7 +4994,7 @@
     "updated_at": "2026-11-09T15:07:21.946Z",
     "markup_percentage": 0,
     "meta_title": "Breathable Lightweight Cat Backpack Carrier",
-    "meta_description": "Pecute Cat Backpack Breathable, Cat Backpack Lightweight and Portable from £46.99. Free UK delivery available. Shop now at Pet Carrier.",
+    "meta_description": "Lightweight cat backpack, 34 x 30 x 42cm, for cats and small dogs up to 6kg, with breathable panels throughout for longer carries.",
     "faqs": [
       {
         "question": "Can my pet sit up and look out?",
@@ -5088,7 +5088,7 @@
     "updated_at": "2026-11-09T15:07:21.946Z",
     "markup_percentage": 0,
     "meta_title": "Dog Front Carrier Backpack - Small Pet Travel Bag",
-    "meta_description": "M MUNCASO Dog Carrier Backpack Small Pet Travel Bag Puppy Pet Front Pack from £46.99. Free UK delivery available. Shop now at Pet Carrier.",
+    "meta_description": "Front-pack dog carrier backpack for puppies and small dogs from 3.5kg to 6kg. Check your pet's length against the size chart first.",
     "faqs": [
       {
         "question": "Can my pet sit up and look out?",
@@ -5180,7 +5180,7 @@
     "updated_at": "2026-11-09T15:07:21.946Z",
     "markup_percentage": 0,
     "meta_title": "Front Carrier Backpack - Small Dogs & Cats",
-    "meta_description": "Bojury Pet Dog Carrier Backpack, Small Dog Cat Front Backpack from £45.99. Free UK delivery available. Shop now at Pet Carrier.",
+    "meta_description": "Front-worn dog and cat carrier backpack, 36 x 44 x 21cm, for pets around 3kg to 6kg. Measure your puppy before choosing a size.",
     "faqs": [
       {
         "question": "Can my pet sit up and look out?",
@@ -5273,7 +5273,7 @@
     "updated_at": "2026-11-09T15:07:21.946Z",
     "markup_percentage": 0,
     "meta_title": "Adjustable Dog Backpack Carrier - Medium Dogs",
-    "meta_description": "Wakytu Dog Backpack Carrier for Medium Dogs from £66.99. Free UK delivery available. Shop now at Pet Carrier.",
+    "meta_description": "Dog backpack carrier for medium dogs up to 16kg, with a snug fit that keeps them secure on walks, hikes and everyday errands.",
     "faqs": [
       {
         "question": "Can my pet sit up and look out?",
@@ -5364,7 +5364,7 @@
     "updated_at": "2026-11-09T15:07:21.946Z",
     "markup_percentage": 0,
     "meta_title": "Dog & Cat Carrier Backpack - Small to Medium",
-    "meta_description": "THKOFPET Dog Carrier Backpack, Dog Carry Bag for Small, Medium Dogs and Cats from £57.99. Free UK delivery available. Shop now at Pet Carrier.",
+    "meta_description": "Dog carrier backpack measuring 35 x 20 x 36cm, with room for small and medium dogs and cats up to 8.5kg on walks and days out.",
     "faqs": [
       {
         "question": "Can my pet sit up and look out?",
@@ -5453,7 +5453,7 @@
     "updated_at": "2026-11-09T15:07:21.946Z",
     "markup_percentage": 0,
     "meta_title": "Sturdy Dog Backpack Carrier - Large Dogs",
-    "meta_description": "TOUCHDOG Dog Backpack Carrier for Large Dogs from £69.99. Free UK delivery available. Shop now at Pet Carrier.",
+    "meta_description": "All-terrain dog backpack carrier for large dogs, with a six-point buckle system on XL and XXL that holds firm on bikes and rough ground.",
     "faqs": [
       {
         "question": "Can my pet sit up and look out?",
@@ -5545,7 +5545,7 @@
     "updated_at": "2026-11-09T15:07:21.946Z",
     "markup_percentage": 0,
     "meta_title": "Foldable Dog Backpack Carrier - Large Dogs",
-    "meta_description": "Colenumone Dog Backpack Carrier from £33.99. Free UK delivery available. Shop now at Pet Carrier.",
+    "meta_description": "Front-facing dog backpack carrier with a legs-out and tail-out design, letting your dog sit upright through a soft elastic neck opening.",
     "faqs": [
       {
         "question": "Can my pet sit up and look out?",
@@ -5635,7 +5635,7 @@
     "updated_at": "2026-11-09T15:07:21.946Z",
     "markup_percentage": 0,
     "meta_title": "Dog Backpack Carrier with Detachable Waist Bag",
-    "meta_description": "Moysoon Dog Backpack Carrier for Small and Medium Dogs with Detachable Waist Bag from £119.99. Free UK delivery available. Shop now at Pet Carrier.",
+    "meta_description": "Dog backpack carrier for small and medium dogs up to 14kg, with a detachable waist bag for treats, keys and poo bags on longer walks.",
     "faqs": [
       {
         "question": "Can my pet sit up and look out?",
@@ -5717,7 +5717,7 @@
     "updated_at": "2026-11-09T15:07:21.946Z",
     "markup_percentage": 0,
     "meta_title": "Airline Approved Travel Pet Carrier - Deluxe, Medium",
-    "meta_description": "Sherpa Original Deluxe Travel Pet Carrier from £74.99. Free UK delivery available. Shop now at Pet Carrier.",
+    "meta_description": "Airline approved pet carrier with a patented spring wire frame, so the rear pushes down to fit under most airline seats. For medium dogs.",
     "faqs": [
       {
         "question": "Will this be accepted by my airline?",
@@ -5797,7 +5797,7 @@
     "updated_at": "2026-11-09T15:07:21.946Z",
     "markup_percentage": 0,
     "meta_title": "Extra Large Pet Trolley Carrier - Rolling, Large Dogs",
-    "meta_description": "GoDyna Extra Large Portable Pet Trolley Carrier from £69.99. Free UK delivery available. Shop now at Pet Carrier.",
+    "meta_description": "Extra large rolling pet carrier with a 59 x 39 x 41cm cabin, roomy enough for a large cat, a medium dog or two smaller pets to lie down.",
     "faqs": [
       {
         "question": "How does it attach to my car seat?",
@@ -5882,7 +5882,7 @@
     "updated_at": "2026-11-09T15:07:21.946Z",
     "markup_percentage": 0,
     "meta_title": "Airline Approved Dog Carrier - IATA Compliant, Medium",
-    "meta_description": "Ferplast Medium Dog Carrier Airline Approved IATA from £94.99. Free UK delivery available. Shop now at Pet Carrier.",
+    "meta_description": "IATA airline approved dog carrier for pets up to 20kg, cleared for domestic and international flights and just as suited to car and ferry.",
     "faqs": [
       {
         "question": "Will this be accepted by my airline?",
@@ -5960,7 +5960,7 @@
     "updated_at": "2026-11-09T15:07:21.946Z",
     "markup_percentage": 0,
     "meta_title": "Portable Collapsible Dog Crate - Foldable, Large",
-    "meta_description": "Petprsco Portable Collapsible Dog Crate from £73.99. Free UK delivery available. Shop now at Pet Carrier.",
+    "meta_description": "Collapsible dog crate, 60 x 42 x 42cm, for pets from 5kg to 13kg. Suits a large cat, two cats or a French Bulldog, Beagle or Toy Poodle.",
     "faqs": [
       {
         "question": "Does it fold flat for storage?",
@@ -6042,7 +6042,7 @@
     "updated_at": "2026-11-09T15:07:21.946Z",
     "markup_percentage": 0,
     "meta_title": "Foldable Fabric Pet Crate Carrier - Large Dogs & Cats",
-    "meta_description": "HugglePets Foldable Fabric Pet Crate Carrier from £59.99. Free UK delivery available. Shop now at Pet Carrier.",
+    "meta_description": "Lightweight foldable fabric crate for large dogs and cats, built for use at home and in the car, and packs flat when you don't need it.",
     "faqs": [
       {
         "question": "Does it fold flat for storage?",
@@ -6125,7 +6125,7 @@
     "updated_at": "2026-11-09T15:07:21.946Z",
     "markup_percentage": 0,
     "meta_title": "Memory Foam Dog Car Booster Seat - Small/Medium Dogs",
-    "meta_description": "INDYBUD Dog Car Seat for Small/Medium Dogs, Memory Foam Dog Booster Seat from £71.99. Free UK delivery available. Shop now at Pet Carrier.",
+    "meta_description": "Memory foam dog booster car seat, 48 x 48 x 48cm, for small and medium dogs up to 16kg or two small dogs. Fits front and rear seats.",
     "faqs": [
       {
         "question": "How does it attach to my car seat?",
@@ -6206,7 +6206,7 @@
     "updated_at": "2026-11-09T15:07:21.946Z",
     "markup_percentage": 0,
     "meta_title": "Dog Car Booster Seat for Medium/Large Dogs",
-    "meta_description": "HEGGCOOE Dog Car Seat for Medium/Large Dogs from £84.99. Free UK delivery available. Shop now at Pet Carrier.",
+    "meta_description": "Dog car seat for medium and large dogs up to 25kg, with egg-crate foam filling for support on long drives and a soft plush outer layer.",
     "faqs": [
       {
         "question": "How does it attach to my car seat?",
@@ -6289,7 +6289,7 @@
     "updated_at": "2026-11-09T15:07:21.946Z",
     "markup_percentage": 0,
     "meta_title": "Pet Car Booster Bucket Seat - Dogs & Cats, Large",
-    "meta_description": "Amazon Basics Dog Cat Seat, Pet Car Booster Bucket from £63.99. Free UK delivery available. Shop now at Pet Carrier.",
+    "meta_description": "Bucket-style pet booster car seat that keeps dogs and cats in one place, so you can drive without distraction. Sized for larger pets.",
     "faqs": [
       {
         "question": "How does it attach to my car seat?",
@@ -6371,7 +6371,7 @@
     "updated_at": "2026-11-09T15:07:21.946Z",
     "markup_percentage": 0,
     "meta_title": "Waterproof Dog Booster Car Seat - Dark Grey",
-    "meta_description": "Lesure Waterproof Small Dog Booster Car Seat, Dark Grey from £48.99. Free UK delivery available. Shop now at Pet Carrier.",
+    "meta_description": "Waterproof dog booster car seat for pets up to 12kg, with triple-point securing and a wipe-clean finish. Fits front or back seats.",
     "faqs": [
       {
         "question": "How does it attach to my car seat?",
@@ -6456,7 +6456,7 @@
     "updated_at": "2026-11-09T15:07:21.946Z",
     "markup_percentage": 0,
     "meta_title": "Pet Car Booster Seat & Travel Carrier Cage",
-    "meta_description": "Wodondog Pet Car Booster Seat Travel Carrier Cage from £32.99. Free UK delivery available. Shop now at Pet Carrier.",
+    "meta_description": "Pet car booster seat, 40 x 32 x 25cm, for dogs and cats under 6kg. Compatible with all vehicles and doubles as a travel carrier.",
     "faqs": [
       {
         "question": "How does it attach to my car seat?",
@@ -6539,7 +6539,7 @@
     "updated_at": "2026-11-09T15:07:21.946Z",
     "markup_percentage": 0,
     "meta_title": "Dog Car Seat for Small Dogs - Booster Style",
-    "meta_description": "Oiilores Dog Car Seat for Small Dogs from £43.99. Free UK delivery available. Shop now at Pet Carrier.",
+    "meta_description": "Dog car seat for small dogs up to 15kg, anchored by adjustable straps with reinforced buckles and snap hooks to hold it steady.",
     "faqs": [
       {
         "question": "How does it attach to my car seat?",
@@ -6621,7 +6621,7 @@
     "updated_at": "2026-11-09T15:07:21.946Z",
     "markup_percentage": 0,
     "meta_title": "Dog Car Seat with Seat Belt - Padded, Medium",
-    "meta_description": "AHUKU Dog Car Seat with Seat Belt and Strong Padded Sides from £44.99. Free UK delivery available. Shop now at Pet Carrier.",
+    "meta_description": "Dog car seat for medium dogs with extra-strong reinforced sides that hold their shape, plus a seat belt tether to keep your dog in place.",
     "faqs": [
       {
         "question": "How does it attach to my car seat?",
@@ -6702,7 +6702,7 @@
     "updated_at": "2026-11-09T15:07:21.946Z",
     "markup_percentage": 0,
     "meta_title": "Foldable Washable Mesh Dog Car Seat - Small Dogs",
-    "meta_description": "Flagest Dog Car Seat, Foldable Washable Mesh Carrier for Small Dogs from £32.99. Free UK delivery available. Shop now at Pet Carrier.",
+    "meta_description": "Foldable, washable mesh dog car seat, roughly 40 x 32 x 24cm, for small dogs and cats up to 6kg, with plenty of room inside to settle.",
     "faqs": [
       {
         "question": "How does it attach to my car seat?",
@@ -6782,7 +6782,7 @@
     "updated_at": "2026-11-09T15:07:21.946Z",
     "markup_percentage": 0,
     "meta_title": "Dog Car Hammock Seat Cover - Visual Window, 135x148cm",
-    "meta_description": "KYG Dog Car Hammock Seat Cover with Visual Window 135x148cm Black Orange from £43.99. Free UK delivery available. Shop now at Pet Carrier.",
+    "meta_description": "Dog car hammock seat cover, 135 x 148cm, in non-slip mesh with fastening straps and a window so you can see your dog as you drive.",
     "faqs": [
       {
         "question": "How does it attach to my car seat?",
@@ -6864,7 +6864,7 @@
     "updated_at": "2026-11-09T15:07:21.946Z",
     "markup_percentage": 0,
     "meta_title": "Extra Stable Dog Car Seat - Large Dogs up to 26kg",
-    "meta_description": "Wuglo Extra Stable Dog Car Seat for Large Dogs up to 26 kg from £61.99. Free UK delivery available. Shop now at Pet Carrier.",
+    "meta_description": "Extra stable dog car seat for large dogs from 12kg to 26kg, held by four belts and an anchor point, with a length-adjustable safety belt.",
     "faqs": [
       {
         "question": "How does it attach to my car seat?",
@@ -6984,7 +6984,7 @@
     "updated_at": "2026-11-09T15:07:21.946Z",
     "markup_percentage": 0,
     "meta_title": "Small Dog Memory Foam Booster Seat - up to 10kg",
-    "meta_description": "Vivifying Dog Car Seat, Memory Foam Dog Booster Seat for Small Up to 10KG from £52.99. Free UK delivery available. Shop now at Pet Carrier.",
+    "meta_description": "Memory foam dog booster car seat for small dogs up to 10kg, with a seat belt, headrest straps and a safety leash for your dog's harness.",
     "faqs": [
       {
         "question": "How does it attach to my car seat?",
@@ -7066,7 +7066,7 @@
     "updated_at": "2026-11-09T15:07:21.946Z",
     "markup_percentage": 0,
     "meta_title": "Luxury Dog Car Seat - Small to Medium, up to 35lbs",
-    "meta_description": "FUNNYFUZZY Luxury Dog Car Seat for Small Medium Dogs up to 35lbs from £109.99. Free UK delivery available. Shop now at Pet Carrier.",
+    "meta_description": "Leather-finish luxury dog car seat for small and medium dogs up to 16kg, built to sit smartly in a modern car interior and fold away.",
     "faqs": [
       {
         "question": "How does it attach to my car seat?",
@@ -7149,7 +7149,7 @@
     "updated_at": "2026-11-09T15:07:21.946Z",
     "markup_percentage": 0,
     "meta_title": "Padded Dog & Cat Car Seat - Thick Cushion, up to 40lbs",
-    "meta_description": "MIXJOY Dog Car Seat with Thick Cushion for Dogs&Cats Under 40lbs from £45.99. Free UK delivery available. Shop now at Pet Carrier.",
+    "meta_description": "Dog and cat car seat for pets up to 20kg, with raised memory foam at the base and ends to soften bumps and lift your pet to the window.",
     "faqs": [
       {
         "question": "How does it attach to my car seat?",
@@ -7232,7 +7232,7 @@
     "updated_at": "2026-11-09T15:07:21.946Z",
     "markup_percentage": 0,
     "meta_title": "Waterproof Dog Car Booster Seat - Seat Belt Included",
-    "meta_description": "Khusiya Muttstuff Car Seat for Pets, Waterproof Booster Seat Puppy Seat Belt from £36.99. Free UK delivery available. Shop now at Pet Carrier.",
+    "meta_description": "Two-in-one waterproof pet booster seat and car seat cover for medium dogs, with a puppy seat belt and full protection for your upholstery.",
     "faqs": [
       {
         "question": "How does it attach to my car seat?",
@@ -7311,7 +7311,7 @@
     "updated_at": "2026-11-09T15:07:21.946Z",
     "markup_percentage": 0,
     "meta_title": "Dog & Cat Car Booster Seat - Compact, Small Dogs",
-    "meta_description": "Wood Homing Dog Car Seat for Small Dog from £45.99. Free UK delivery available. Shop now at Pet Carrier.",
+    "meta_description": "Small dog car seat with a reversible cushion, a cool side for summer and thick plush for winter, so it works right through the year.",
     "faqs": [
       {
         "question": "How does it attach to my car seat?",
