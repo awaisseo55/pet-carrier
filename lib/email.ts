@@ -553,6 +553,104 @@ export async function sendContactNotificationEmail(input: {
 }
 
 // ---------------------------------------------------------------------
+// Owner alert: supplier stock sync
+// ---------------------------------------------------------------------
+
+/**
+ * Tells the owner what the scheduled supplier stock sync changed, so going
+ * out of stock isn't something they only discover from the admin panel.
+ * Callers should skip this when a run changed nothing, see
+ * app/api/cron/sync-stock/route.ts, there's no value in a daily "no change"
+ * email.
+ *
+ * `idempotencyKey` is keyed on the run's own timestamp rather than the day,
+ * so a retried cron invocation of the same run doesn't double-send while a
+ * genuine later run on the same day still can.
+ */
+export async function sendStockSyncAlertEmail(input: {
+  markedOutOfStock: { title: string; asin: string }[];
+  restockedToInStock: { title: string; asin: string }[];
+  checked: number;
+  indeterminate: number;
+  abortedReason?: string;
+  runId: string;
+}): Promise<boolean> {
+  const list = (items: { title: string; asin: string }[]) =>
+    items
+      .map(
+        (item) =>
+          `<li style="margin:0 0 6px;font-size:14px;color:#374151;">${escapeHtml(item.title)} <span style="color:#6B7280;">(${escapeHtml(item.asin)})</span></li>`
+      )
+      .join("");
+
+  const sections: string[] = [];
+
+  if (input.abortedReason) {
+    sections.push(
+      `<div style="margin:0 0 16px;padding:14px 16px;background-color:#FEF2F2;border-radius:6px;font-size:14px;color:#991B1B;">
+         <strong>Nothing was changed.</strong><br />${escapeHtml(input.abortedReason)}
+       </div>`
+    );
+  }
+
+  if (input.markedOutOfStock.length > 0) {
+    sections.push(
+      `<p style="margin:0 0 8px;font-size:14px;color:#111827;"><strong>Marked out of stock (${input.markedOutOfStock.length})</strong></p>
+       <ul style="margin:0 0 20px;padding-left:20px;">${list(input.markedOutOfStock)}</ul>`
+    );
+  }
+
+  if (input.restockedToInStock.length > 0) {
+    sections.push(
+      `<p style="margin:0 0 8px;font-size:14px;color:#111827;"><strong>Back in stock (${input.restockedToInStock.length})</strong></p>
+       <ul style="margin:0 0 20px;padding-left:20px;">${list(input.restockedToInStock)}</ul>`
+    );
+  }
+
+  sections.push(
+    `<p style="margin:0;font-size:12px;color:#6B7280;">
+       Checked ${input.checked} supplier-sourced products.
+       ${input.indeterminate} could not be confirmed either way and were left unchanged.
+     </p>`
+  );
+
+  const bodyHtml = `
+    ${button("Review products in admin", `${siteUrl}/admin/products`)}
+    <div style="margin-top:20px;">${sections.join("")}</div>
+  `;
+
+  const heading = input.abortedReason
+    ? "Stock sync needs a look"
+    : "Supplier stock changes applied";
+
+  const html = renderLayout({ heading, bodyHtml });
+  const text = [
+    heading,
+    input.abortedReason ? `\nNothing was changed. ${input.abortedReason}` : "",
+    input.markedOutOfStock.length
+      ? `\nMarked out of stock (${input.markedOutOfStock.length}):\n${input.markedOutOfStock.map((i) => `- ${i.title} (${i.asin})`).join("\n")}`
+      : "",
+    input.restockedToInStock.length
+      ? `\nBack in stock (${input.restockedToInStock.length}):\n${input.restockedToInStock.map((i) => `- ${i.title} (${i.asin})`).join("\n")}`
+      : "",
+    `\nChecked ${input.checked} products, ${input.indeterminate} unconfirmed and left unchanged.`,
+  ]
+    .filter(Boolean)
+    .join("\n");
+
+  return sendTrackedEmail({
+    to: ADMIN_EMAIL,
+    subject: input.abortedReason
+      ? "Pet Carrier: stock sync stopped without changing anything"
+      : `Pet Carrier: ${input.markedOutOfStock.length} out of stock, ${input.restockedToInStock.length} back in stock`,
+    html,
+    text,
+    tag: "stock_sync_alert",
+    idempotencyKey: `stock-sync-${input.runId}`,
+  });
+}
+
+// ---------------------------------------------------------------------
 // Admin-only test email
 // ---------------------------------------------------------------------
 

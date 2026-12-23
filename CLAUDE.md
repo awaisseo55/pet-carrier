@@ -468,6 +468,75 @@ This is the part most likely to trip up future changes, read carefully.
   drift between them. `lib/checkout-validation.ts` similarly shares customer/address validation
   between the two routes (COD additionally requires a UK address and a phone number).
 
+## Supplier stock sync
+
+Added 2026-12. Mirrors supplier availability onto our own `Product.stock_status`, so a product the
+supplier has run out of stops being sellable here instead of taking orders that can't be fulfilled.
+Runs unattended: `vercel.json` has a daily cron at 06:00 UTC hitting
+`/api/cron/sync-stock` (`app/api/cron/sync-stock/route.ts`). Covers active, **Amazon**-sourced
+products only (Temu has no equivalent data source, see below).
+
+- **It reads Keepa, it does not scrape.** `lib/amazon.ts`'s cheerio scrape is interactive and
+  best-effort, which is fine for one admin pasting one URL and retrying, and useless for an
+  unattended catalogue sweep. Amazon answers automated product-page requests with a **503 captcha
+  page** (verified 2026-12 from this dev machine across `www.`/`m.`/bare hosts and Chrome,
+  Googlebot, facebookexternalhit and curl user agents, plus the `/gp/aod/ajax` offers endpoint:
+  all blocked), and Vercel's datacenter IPs fare worse, not better. Writing something to defeat
+  that is bot-detection bypass, don't, same standing rule as the Temu import. `lib/stock-provider.ts`
+  calls Keepa's read-only `/product` API instead, which needs no evasion and works from Vercel.
+- **Needs `KEEPA_API_KEY`.** If unset, the cron route logs a warning and returns
+  `{ ok: true, skipped: ... }` without touching anything, the same missing-key contract as
+  `lib/email.ts` and `lib/analytics-server.ts`, so scheduling the cron before the key exists
+  doesn't fail loudly every day. **Symptom of a missing key: nothing is ever marked out of stock
+  and no alert email ever arrives.** One Keepa token per ASIN per run (~75/day at current catalogue
+  size), well inside the cheapest plan. This is separate from `lib/products.ts`'s
+  `syncProductWithKeepa` *price* sync, which is still an unimplemented TODO.
+- **Keepa field semantics are verified, not remembered.** Domain `2` is amazon.co.uk,
+  `availabilityAmazon` is the `AvailabilityType` enum (`-1` no offer, `0` in stock, `1` pre-order,
+  `2` unknown, `3` back-order, `4` delayed) and a `stats.current[]` entry is `-1` when no offer of
+  that price type exists, with indices `0` AMAZON / `1` NEW / `10` NEW_FBA / `11` COUNT_NEW. All
+  of that is from Keepa's own SDK structs (`github.com/keepacom/api_backend`, `Product.java` and
+  `Stats.java`), and `stats=1` must stay on the request, it's the only thing that distinguishes
+  "no offers" from "we have no data". Re-check the structs before changing the interpretation.
+- **"In stock" means any buyable new offer, not just Amazon's own.** We repackage whatever is
+  available, so a listing Amazon itself has dropped but third parties still fulfil is still
+  orderable. Only when every new price type is `-1` *and* `availabilityAmazon` is `-1` is a product
+  called out of stock.
+- **A wrong out-of-stock flag is the expensive failure, a missed one is just the status quo.** It
+  hides the product from every listing page, search and the Merchant Center feed. So the whole
+  thing is built to fail toward "change nothing":
+  - Anything ambiguous (ASIN not returned, no stats, pre-order/back-order/unknown/delayed, or a
+    contradictory "no offers but COUNT_NEW positive") yields `available: null` and the product is
+    left alone and counted as `indeterminate`. **Never make `null` mean out of stock.**
+  - A provider outage, a bad key or an exhausted token balance **throws** `StockProviderError`, so
+    the run fails visibly (502) rather than reading as a catalogue-wide stockout.
+  - `lib/stock-sync.ts` abandons the whole run without writing anything if more than **25%** of the
+    products it got a definite answer for would flip to out of stock (and there are at least 6 such
+    changes). A real stockout hits a handful of lines; a quarter of the catalogue going dark at
+    once is far more likely a provider-side change. The owner gets an alert instead.
+- **`Product.stock_auto_managed` is what makes restocking safe.** The sync sets it when *it* marked
+  something out of stock, and only ever flips a product back to `in_stock` if that marker is
+  present. An `out_of_stock` status an admin set by hand has no marker, so it's treated as a
+  decision and never silently undone. `Product.stock_checked_at` records the last definite answer
+  per product, so a stale timestamp is a visible signal the sync has stopped running.
+- **It patches only the stock fields of the products that changed**, leaving every other field on
+  every other product as stored. `products.json` carries runtime-only fields (review aggregates,
+  admin edits) that a wholesale rewrite would silently reset, see the R2 overwrite incident in the
+  data-layer section above.
+- Listing and product pages are statically generated, so the sync calls `revalidateProductPaths()`
+  for each changed product after the write. A revalidate failure is logged but doesn't fail the
+  run, since the data is already saved.
+- **The owner is emailed only when there's something to act on**: a run that changed something, or
+  a run that stopped itself. `sendStockSyncAlertEmail()` in `lib/email.ts`, tag `stock_sync_alert`.
+  A daily "nothing changed" email would train the owner to ignore the one that matters.
+- Auth is `CRON_SECRET` as a bearer token (Vercel Cron sends it automatically; set it in Vercel's
+  dashboard), compared with `timingSafeEqual`. An admin session also works, for a manual run:
+  `GET /api/cron/sync-stock?dryRun=1` reports what a run *would* change without changing it, which
+  is the right way to sanity-check any change to the interpretation rules.
+- `tests/stock-sync.test.ts` covers the Keepa payload interpretation and every decision rule
+  against synthetic payloads, including each indeterminate case. Run `npm run test` after touching
+  any of this.
+
 ## Analytics and conversion tracking
 
 GA4 (`G-ZHZKCGJT4F`, overridable via `NEXT_PUBLIC_GA_MEASUREMENT_ID`) loads from

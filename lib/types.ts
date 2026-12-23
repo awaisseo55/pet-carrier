@@ -41,6 +41,16 @@ export interface Product {
   sku: string;
   stock_status: StockStatus;
   stock_count?: number;
+  /**
+   * Set by the supplier stock sync (lib/stock-sync.ts) when it was the thing
+   * that marked this product out of stock, so a later run may put it back to
+   * in_stock once the supplier has it again. Absent on a status the admin set
+   * by hand, which the sync therefore never overrides. See CLAUDE.md,
+   * "Supplier stock sync".
+   */
+  stock_auto_managed?: boolean;
+  /** ISO timestamp of the last successful supplier availability check for this product, whether or not stock_status changed. */
+  stock_checked_at?: string;
   images: string[];
   /** Paths into lib/categories.ts CATEGORIES, e.g. "carriers/dog-carriers/small-dog-carriers". A product can belong to several. */
   category_slugs: string[];
