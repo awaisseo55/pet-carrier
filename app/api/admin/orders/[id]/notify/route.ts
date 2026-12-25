@@ -4,6 +4,7 @@ import { getOrderById, updateOrder } from "@/lib/orders";
 import { sendDispatchEmail, sendCancellationEmail, sendDeliveredEmail } from "@/lib/email";
 import { canSendOrderNotification, type OrderNotificationType } from "@/lib/order-notifications";
 import { adminErrorResponse } from "@/lib/api-error";
+import { getOrderCancellationReason } from "@/lib/constants";
 import type { Order } from "@/lib/types";
 
 const MARKER_FIELD: Record<OrderNotificationType, keyof Order> = {
@@ -55,6 +56,20 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
         ? "This notification has already been sent for this order."
         : `The order needs to be marked "${notificationType}" before this notification can be sent.`;
       return NextResponse.json({ error: reason }, { status: 400 });
+    }
+
+    // Enforced here and not only in the UI: the whole point of the reason is
+    // that no customer is told "cancelled" with no explanation, and the UI
+    // gate alone wouldn't survive a direct call to this route.
+    if (notificationType === "cancelled") {
+      const reason = getOrderCancellationReason(order.cancellation_reason);
+      const hasExplanation = Boolean(reason?.customerMessage || order.cancellation_note?.trim());
+      if (!hasExplanation) {
+        return NextResponse.json(
+          { error: "Set a cancellation reason on the order before sending this email." },
+          { status: 400 }
+        );
+      }
     }
 
     const sent = await SEND_FN[notificationType](order);

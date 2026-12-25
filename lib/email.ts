@@ -3,7 +3,7 @@ import { Resend } from "resend";
 import type { Order } from "./types";
 import { formatPrice } from "./utils";
 import { getOrderPaymentMethod } from "./orders";
-import { DELIVERY_OPTIONS } from "./constants";
+import { DELIVERY_OPTIONS, getOrderCancellationReason } from "./constants";
 
 /**
  * Centralised transactional email service. Every outbound email in the app
@@ -455,28 +455,54 @@ export async function sendCancellationEmail(order: Order): Promise<boolean> {
   const isCod = getOrderPaymentMethod(order) === "cash_on_delivery";
   const wasPaid = order.payment_status === "paid";
 
-  const paymentNoteHtml = isCod
-    ? `<p style="margin:12px 0 0;font-size:13px;color:#374151;">No payment was taken for this order, so there is nothing to refund.</p>`
-    : wasPaid
-      ? `<p style="margin:12px 0 0;font-size:13px;color:#374151;">If a refund applies, we'll handle this separately and confirm once it's been processed.</p>`
-      : `<p style="margin:12px 0 0;font-size:13px;color:#374151;">No payment had been taken for this order.</p>`;
+  const refunded = order.refunded_amount ?? 0;
+
+  // Say what actually happened to the money rather than "if a refund
+  // applies": by the time this email goes out the refund has usually already
+  // been issued from the order detail page, and a vague note invites a
+  // "where's my money" reply. 5 to 10 working days is Stripe's own stated
+  // window for a refund reaching the cardholder.
+  const paymentNote = isCod
+    ? "No payment was taken for this order, so there is nothing to refund."
+    : refunded > 0
+      ? `We've refunded ${formatPrice(refunded)} to your original payment method. Refunds usually show up within 5 to 10 working days, depending on your bank.`
+      : wasPaid
+        ? "If a refund applies, we'll handle this separately and confirm once it's been processed."
+        : "No payment had been taken for this order.";
+
+  const reason = getOrderCancellationReason(order.cancellation_reason);
+  const reasonSentences = [reason?.customerMessage, order.cancellation_note].filter(
+    (sentence): sentence is string => Boolean(sentence && sentence.trim())
+  );
+
+  // cancellation_note is admin-entered, but it still goes through escapeHtml:
+  // same rule as tracking_number, nothing reaches an email string unescaped.
+  const reasonHtml = reasonSentences.length
+    ? `<div style="margin:0 0 16px;padding:14px 16px;background-color:#F9FAFB;border-radius:6px;">
+         <p style="margin:0 0 6px;font-size:12px;font-weight:600;color:#6B7280;text-transform:uppercase;letter-spacing:0.04em;">Why we cancelled</p>
+         ${reasonSentences
+           .map(
+             (sentence) =>
+               `<p style="margin:0 0 8px;font-size:14px;color:#374151;">${escapeHtml(sentence)}</p>`
+           )
+           .join("")}
+       </div>`
+    : "";
 
   const bodyHtml = `
-    <p style="margin:0 0 12px;font-size:15px;color:#374151;">Hello ${escapeHtml(name)}, order #${escapeHtml(order.id)} has been cancelled.</p>
-    ${paymentNoteHtml}
+    <p style="margin:0 0 16px;font-size:15px;color:#374151;">Hello ${escapeHtml(name)}, we're sorry to let you know that order #${escapeHtml(order.id)} has been cancelled.</p>
+    ${reasonHtml}
+    <p style="margin:0;font-size:13px;color:#374151;">${escapeHtml(paymentNote)}</p>
     <p style="margin:16px 0 0;font-size:13px;color:#374151;">If this wasn't expected, or you have any questions, just reply to this email.</p>
   `;
 
   const html = renderLayout({ heading: "Your order has been cancelled", bodyHtml });
 
   const text = [
-    `Order #${order.id} has been cancelled.`,
+    `We're sorry to let you know that order #${order.id} has been cancelled.`,
     ``,
-    isCod
-      ? "No payment was taken for this order, so there is nothing to refund."
-      : wasPaid
-        ? "If a refund applies, we'll handle this separately and confirm once it's been processed."
-        : "No payment had been taken for this order.",
+    ...(reasonSentences.length ? ["Why we cancelled:", ...reasonSentences, ``] : []),
+    paymentNote,
     ``,
     `Questions? Just reply to this email.`,
   ].join("\n");

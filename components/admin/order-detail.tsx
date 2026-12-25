@@ -29,6 +29,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { OrderStatusBadge } from "@/components/admin/order-status-badge";
 import { formatPrice } from "@/lib/utils";
+import { ORDER_CANCELLATION_REASONS, getOrderCancellationReason } from "@/lib/constants";
 import type { Order, OrderStatus } from "@/lib/types";
 import { toast } from "sonner";
 
@@ -262,6 +263,18 @@ export function OrderDetail({ order }: { order: Order }) {
   const [trackingUrl, setTrackingUrl] = React.useState(order.tracking_url ?? "");
   const trackingSectionRef = React.useRef<HTMLDivElement>(null);
 
+  const [cancellationSaving, setCancellationSaving] = React.useState(false);
+  const [cancellationReason, setCancellationReason] = React.useState(order.cancellation_reason ?? "");
+  const [cancellationNote, setCancellationNote] = React.useState(order.cancellation_note ?? "");
+  const cancellationSectionRef = React.useRef<HTMLDivElement>(null);
+
+  const selectedReason = getOrderCancellationReason(cancellationReason);
+  // What the customer would actually read, which is what decides whether the
+  // cancellation email is worth sending.
+  const hasCancellationExplanation = Boolean(
+    selectedReason?.customerMessage || cancellationNote.trim()
+  );
+
   const isCod = order.payment_method === "cash_on_delivery";
   const itemCount = order.items.reduce((sum, item) => sum + item.quantity, 0);
 
@@ -274,6 +287,14 @@ export function OrderDetail({ order }: { order: Order }) {
       return;
     }
 
+    // Same gate as dispatch/tracking above: capture the reason at the moment
+    // of cancelling, so the cancellation email always has something to say.
+    if (status === "cancelled" && !hasCancellationExplanation) {
+      toast.error("Choose a cancellation reason below before marking this order as cancelled.");
+      cancellationSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+
     setStatusUpdating(true);
     try {
       const body: Record<string, unknown> = { status };
@@ -281,6 +302,10 @@ export function OrderDetail({ order }: { order: Order }) {
         body.courier_name = courierName;
         body.tracking_number = trackingNumber;
         body.tracking_url = trackingUrl;
+      }
+      if (status === "cancelled") {
+        body.cancellation_reason = cancellationReason;
+        body.cancellation_note = cancellationNote;
       }
       await patchOrder(order.id, body);
       toast.success("Order status updated");
@@ -306,6 +331,22 @@ export function OrderDetail({ order }: { order: Order }) {
       toast.error(error instanceof Error ? error.message : "Could not save tracking details");
     } finally {
       setTrackingSaving(false);
+    }
+  }
+
+  async function handleSaveCancellationReason() {
+    setCancellationSaving(true);
+    try {
+      await patchOrder(order.id, {
+        cancellation_reason: cancellationReason,
+        cancellation_note: cancellationNote,
+      });
+      toast.success("Cancellation reason saved");
+      router.refresh();
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Could not save the cancellation reason");
+    } finally {
+      setCancellationSaving(false);
     }
   }
 
@@ -547,6 +588,73 @@ export function OrderDetail({ order }: { order: Order }) {
                 Add these before selecting &ldquo;Dispatched&rdquo; above, they&rsquo;re included in the dispatch email.
               </p>
             </div>
+
+            <div ref={cancellationSectionRef} className="mt-4 flex flex-col gap-2 border-t border-border pt-4">
+              <Label>Cancellation reason</Label>
+              <Select
+                value={cancellationReason}
+                onValueChange={setCancellationReason}
+                disabled={cancellationSaving}
+              >
+                <SelectTrigger className="w-full">
+                  <SelectValue placeholder="Choose a reason" />
+                </SelectTrigger>
+                <SelectContent>
+                  {ORDER_CANCELLATION_REASONS.map((reason) => (
+                    <SelectItem key={reason.value} value={reason.value}>
+                      {reason.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+
+              <textarea
+                value={cancellationNote}
+                onChange={(e) => setCancellationNote(e.target.value)}
+                rows={3}
+                maxLength={600}
+                placeholder={
+                  selectedReason?.requiresNote
+                    ? "Explain what happened, in your own words (required)"
+                    : "Anything to add, in your own words (optional)"
+                }
+                className="w-full rounded-xl border border-input bg-white px-4 py-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              />
+
+              {/* Shows the admin the exact wording the customer will read, so
+                  the email is never a surprise after it's been sent. */}
+              {hasCancellationExplanation && (
+                <div className="rounded-lg bg-gray-50 p-3">
+                  <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+                    The customer will read
+                  </p>
+                  {selectedReason?.customerMessage && (
+                    <p className="mt-1 text-xs text-ink">{selectedReason.customerMessage}</p>
+                  )}
+                  {cancellationNote.trim() && (
+                    <p className="mt-1 text-xs text-ink">{cancellationNote.trim()}</p>
+                  )}
+                </div>
+              )}
+
+              {selectedReason?.requiresNote && !cancellationNote.trim() && (
+                <p className="text-xs text-alert">
+                  &ldquo;Other&rdquo; has no wording of its own, so add a note or the customer gets no explanation.
+                </p>
+              )}
+
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={handleSaveCancellationReason}
+                disabled={cancellationSaving || !cancellationReason}
+              >
+                {cancellationSaving ? "Saving..." : "Save cancellation reason"}
+              </Button>
+              <p className="text-xs text-muted-foreground">
+                Set this before selecting &ldquo;Cancelled&rdquo; above, it&rsquo;s included in the cancellation email.
+              </p>
+            </div>
           </Card>
 
           <Card title="Customer Notifications">
@@ -582,8 +690,20 @@ export function OrderDetail({ order }: { order: Order }) {
                 type="cancelled"
                 label="Cancellation email"
                 sentAt={order.cancellation_email_sent_at}
-                eligible={order.status === "cancelled"}
-                eligibleHint='Available once status is "Cancelled"'
+                // Gated on the saved reason, not the unsaved form state: the
+                // email is built server-side from what's on the order.
+                eligible={
+                  order.status === "cancelled" &&
+                  Boolean(
+                    getOrderCancellationReason(order.cancellation_reason)?.customerMessage ||
+                      order.cancellation_note?.trim()
+                  )
+                }
+                eligibleHint={
+                  order.status === "cancelled"
+                    ? "Save a cancellation reason above first"
+                    : 'Available once status is "Cancelled"'
+                }
                 onSent={() => router.refresh()}
               />
             </div>

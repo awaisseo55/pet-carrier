@@ -695,9 +695,41 @@ notified.
      (add it to `OrderNotificationType`, `MARKER_FIELD` and `SEND_FN` in the notify route, add a
      `NotificationRow` in the detail page), don't make it fire automatically from the status PATCH,
      that's the exact pattern this rebuild removed.
+- **A cancellation always carries a reason** (added 2026-12), gated exactly like dispatch is gated
+  on tracking details, so no customer is ever told "cancelled" with no explanation.
+  - The options live in `lib/constants.ts` as `ORDER_CANCELLATION_REASONS`, not in a `server-only`
+    module, because the detail page (a client component) and the cancellation email (server) both
+    need the same list. Each option carries **two separate strings on purpose**: `label` is admin
+    shorthand for the dropdown, `customerMessage` is the sentence actually emailed. Edit the
+    customer wording with the voice rules in mind (British English, no em dashes, and "supplier",
+    never the sourcing channel by name).
+  - Stored on the order as `cancellation_reason` (the option's `value`) plus an optional
+    `cancellation_note` in the admin's own words. Both are customer-visible, so the note goes
+    through `escapeHtml()` like any other value reaching an email, admin-entered or not.
+  - `"other"` deliberately has `customerMessage: null` and `requiresNote: true`: it exists because
+    the presets don't cover everything, so without a note the email would explain nothing. The
+    PATCH route rejects that combination rather than relying on the UI to prevent it.
+  - Setting the status to "Cancelled" is blocked client-side until a reason is chosen (toast plus
+    scroll-to-field, same as dispatch), and the status change saves together with the reason in one
+    PATCH. The reason can also be saved independently at any time from the same card.
+  - **The notify route re-checks the reason server-side** before sending, so a direct call can't
+    produce an unexplained cancellation email. If you add another email that needs prerequisite
+    fields, enforce it in the route as well as the UI, not just the UI.
+  - The card previews the exact wording the customer will read, so the email is never a surprise
+    after sending. Keep that preview in sync if the email's composition changes.
+  - The cancellation email now also **states the real refunded amount** when `refunded_amount` is
+    set, rather than the old vague "if a refund applies", since by the time it goes out the refund
+    has usually already been issued from the Refund card. "5 to 10 working days" is Stripe's own
+    stated window; don't promise faster.
+  - `tests/order-cancellation-reason.test.ts` covers the wording, escaping, the "other" rule, the
+    refund variants and the no-reason legacy-order path.
 - **"Copy details" button** on the Customer card copies name, email, phone and the full shipping
   address as a plain-text block, for pasting into courier/label-printing software. Client-side
   only (`navigator.clipboard`), no new endpoint.
+- **Each line item links to its product page on the live site** (`/product/{item.slug}`, new tab)
+  alongside the internal Amazon fulfilment link, for checking what the customer actually bought.
+  Opens in a new tab deliberately: an order placed before a product was renamed or deactivated can
+  point at a slug that no longer resolves, and that shouldn't navigate away from the order.
 - **Refunds are genuine Stripe refunds, never a local-only status flip.** The Refund card (only
   rendered for card orders that have actually been paid, hidden entirely for cash-on-delivery)
   shows the order total, anything already refunded, and the remaining refundable balance, with an
