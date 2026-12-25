@@ -7,6 +7,7 @@ import {
   ArrowLeft,
   Check,
   Copy,
+  Eye,
   ExternalLink,
   Mail,
   MapPin,
@@ -422,19 +423,38 @@ export function OrderDetail({ order }: { order: Order }) {
                       {item.quantity} &times; {item.title}
                     </p>
                     {item.variant_label && <p className="text-xs text-muted-foreground">{item.variant_label}</p>}
-                    {item.amazon_url ? (
-                      <a
-                        href={item.amazon_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-1 inline-flex items-center gap-1 text-xs text-forest-700 hover:underline"
-                      >
-                        <ExternalLink className="size-3" />
-                        Amazon source link
-                      </a>
-                    ) : (
-                      <span className="mt-1 inline-block text-xs text-muted-foreground">No Amazon source link on record</span>
-                    )}
+                    <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1">
+                      {/* The customer-facing listing, for checking what was actually
+                          bought. Orders placed before a product was renamed or
+                          deactivated can point at a slug that no longer resolves,
+                          hence target="_blank" rather than navigating away from the order. */}
+                      {item.slug ? (
+                        <a
+                          href={`/product/${item.slug}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-xs text-forest-700 hover:underline"
+                        >
+                          <Eye className="size-3" />
+                          View on site
+                        </a>
+                      ) : (
+                        <span className="text-xs text-muted-foreground">No product page on record</span>
+                      )}
+                      {item.amazon_url ? (
+                        <a
+                          href={item.amazon_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-xs text-forest-700 hover:underline"
+                        >
+                          <ExternalLink className="size-3" />
+                          Amazon source link
+                        </a>
+                      ) : (
+                        <span className="text-xs text-muted-foreground">No Amazon source link on record</span>
+                      )}
+                    </div>
                   </div>
                   <span className="shrink-0 text-sm font-medium text-ink">{formatPrice(item.price * item.quantity)}</span>
                 </li>
